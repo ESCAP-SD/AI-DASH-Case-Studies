@@ -16,6 +16,8 @@ website:
         href: index.qmd
       - text: "Case studies"
         href: case-studies.qmd
+      - text: "Training"
+        href: training.qmd
       - text: "About"
         href: about.qmd
 

@@ -154,3 +154,41 @@ tr.shown td.details-control {
   padding: 6px 8px;
   box-sizing: border-box;
 }
+/* =========================
+   Training resources table
+   The case-study column widths above apply to every DataTable by position,
+   so they are overridden here for the table with class "training-table".
+   1 Resource | 2 Provider | 3 Skills | 4 Format and cost | 5 Level
+   ========================= */
+
+table.dataTable.training-table th:nth-child(n),
+table.dataTable.training-table td:nth-child(n) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+table.dataTable.training-table th:nth-child(1),
+table.dataTable.training-table td:nth-child(1) { width: 26%; }
+
+table.dataTable.training-table th:nth-child(2),
+table.dataTable.training-table td:nth-child(2) { width: 18%; }
+
+table.dataTable.training-table th:nth-child(3),
+table.dataTable.training-table td:nth-child(3) { width: 24%; }
+
+table.dataTable.training-table th:nth-child(4),
+table.dataTable.training-table td:nth-child(4) { width: 22%; }
+
+table.dataTable.training-table th:nth-child(5),
+table.dataTable.training-table td:nth-child(5) { width: 10%; min-width: 110px; }
+
+table.dataTable.training-table td:nth-child(1) a { font-weight: 500; }
+
+.tr-more { font-size: 0.9em; }
+
+/* Small screens: let the table scroll sideways rather than squash */
+@media (max-width: 768px) {
+  .dataTables_wrapper:has(table.training-table) { overflow-x: auto; }
+  table.dataTable.training-table { min-width: 720px; }
+}

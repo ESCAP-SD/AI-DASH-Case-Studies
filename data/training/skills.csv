@@ -1,0 +1,23 @@
+skill_id,area,skill
+1,A. Foundations,AI literacy
+2,A. Foundations,Using generative AI tools and prompting
+3,A. Foundations,"Responsible AI: ethics, bias, transparency, oversight"
+4,A. Foundations,"Collaboration across statisticians, domain experts and IT"
+5,B. Data science and methods,"Programming for data science (R, Python)"
+6,B. Data science and methods,Machine learning fundamentals and model evaluation
+7,B. Data science and methods,Applied AI for statistical production
+8,B. Data science and methods,"LLM application development (RAG, agents, fine-tuning)"
+9,B. Data science and methods,Reproducible analytical pipelines and version control
+10,B. Data science and methods,Quality assurance and validation of AI outputs
+11,B. Data science and methods,Data visualisation
+12,C. Data and infrastructure,Data engineering and infrastructure
+13,C. Data and infrastructure,"Metadata and data standards for AI-ready data (SDMX, APIs, MCP)"
+14,C. Data and infrastructure,Privacy protection and disclosure control
+15,C. Data and infrastructure,From proof of concept to production (MLOps)
+16,D. Governance and management,Data and AI governance
+17,D. Governance and management,AI strategy and change management
+18,D. Governance and management,"Project management (Agile, IT projects)"
+19,D. Governance and management,Risk management
+20,D. Governance and management,Procurement and vendor management
+21,E. Engagement,Communications and external relations
+22,E. Engagement,"Partnerships, negotiation and advocacy"

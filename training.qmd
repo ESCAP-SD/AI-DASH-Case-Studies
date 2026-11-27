@@ -1,0 +1,205 @@
+---
+title: "Training resources"
+page-layout: full
+toc: false
+---
+
+This page lists free and low-cost training for staff of National Statistical Offices (NSOs) who are working with, or planning to work with, AI. It accompanies the DASH Team Playbook, which maps 22 skills related to AI implementation and use to four job profiles (statistician, data scientist, data/IT engineer and manager) and suggests the level of expertise each needs. Resources are tagged with the skills they support, so you can filter by skill area, skill or level.
+
+**Where to start in the region:** the [SIAP e-learning platform](https://siap-elearning.org/) offers self-paced courses on machine learning, reproducible analytical pipelines and data visualisation for official statistics; the [UN Regional Hub on Big Data and Data Science for Asia and the Pacific](https://hub.bps.go.id/) runs workshops and joint projects for NSOs; and recordings of the DASH Team's [Stats Café sessions](about.qmd#stats-cafes) cover NSO experience of AI in the region.
+
+::: {.callout-warning appearance="default" icon="true"}
+## Disclaimer
+
+This list is provided for information only. **Inclusion of a resource does not imply endorsement by ESCAP, the United Nations or the DASH Team.** We have not reviewed the quality, accuracy, currency or suitability of the content, and resources are listed in no order of preference.
+
+All resources are provided by third parties under their own terms. Mention of firm names and commercial products does not imply the endorsement of the United Nations. ESCAP is not responsible for the content of external websites.
+
+Course content, costs, languages and eligibility change. Links were last checked in November 2026; please confirm details with the provider before enrolling.
+:::
+
+Levels: **Awareness** (general understanding), **Working** (able to apply in day-to-day work), **Expert** (able to lead, design or teach).
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(readr)
+library(dplyr)
+library(DT)
+library(htmltools)
+library(purrr)
+library(stringr)
+
+skills <- read_csv("data/training/skills.csv", show_col_types = FALSE,
+                   col_types = cols(skill_id = col_integer(), .default = col_character()))
+res    <- read_csv("data/training/resources.csv", show_col_types = FALSE,
+                   col_types = cols(.default = col_character()))
+
+# ---- Checks: fail the render loudly rather than publish a broken table ----
+required <- c("resource", "url", "provider", "skills", "format_cost", "level")
+missing  <- setdiff(required, names(res))
+if (length(missing) > 0) stop("resources.csv is missing columns: ", paste(missing, collapse = ", "))
+
+split_tokens <- function(x) {
+  x <- ifelse(is.na(x), "", x)
+  lapply(strsplit(x, "\\s*;\\s*"), function(p) trimws(p[p != ""]))
+}
+
+skill_ids <- split_tokens(res$skills)
+bad_ids   <- setdiff(unique(unlist(skill_ids)), as.character(skills$skill_id))
+if (length(bad_ids) > 0) stop("resources.csv uses skill numbers not in skills.csv: ", paste(bad_ids, collapse = ", "))
+
+level_order <- c("Awareness", "Working", "Expert")
+bad_levels  <- setdiff(unique(unlist(split_tokens(res$level))), level_order)
+if (length(bad_levels) > 0) stop("Unrecognised level(s) in resources.csv: ", paste(bad_levels, collapse = ", "))
+
+# ---- Lookups ----
+skill_label <- setNames(paste0(skills$skill_id, ". ", skills$skill), skills$skill_id)
+skill_area  <- setNames(skills$area, skills$skill_id)
+area_levels <- unique(skills$area)
+
+link <- function(url, text) {
+  paste0("<a href='", htmlEscape(url, attribute = TRUE),
+         "' target='_blank' rel='noopener noreferrer'>", htmlEscape(text), "</a>")
+}
+
+# Resource cell: main link plus any extra links ("label|url; label|url")
+resource_html <- pmap_chr(
+  list(res$resource, res$url, if ("more_links" %in% names(res)) res$more_links else NA_character_),
+  function(title, url, more) {
+    out <- link(url, title)
+    if (!is.na(more) && nzchar(trimws(more))) {
+      extras <- trimws(unlist(strsplit(more, "\\s*;\\s*")))
+      extras <- extras[grepl("\\|", extras)]
+      extra_links <- vapply(extras, function(e) {
+        p <- strsplit(e, "\\|")[[1]]
+        link(trimws(p[2]), trimws(p[1]))
+      }, character(1))
+      if (length(extra_links) > 0) {
+        out <- paste0(out, "<br><span class='tr-more'>", paste(extra_links, collapse = " · "), "</span>")
+      }
+    }
+    out
+  }
+)
+
+# Skills, areas and levels: display text plus tokenised hidden columns for filtering
+skills_display <- map_chr(skill_ids, \(ids) paste(htmlEscape(skill_label[ids]), collapse = "<br>"))
+skills_full    <- map_chr(skill_ids, \(ids) paste(skill_label[ids], collapse = "; "))
+areas_full     <- map_chr(skill_ids, \(ids) paste(unique(skill_area[ids]), collapse = "; "))
+
+level_tokens  <- split_tokens(res$level)
+level_display <- map_chr(level_tokens, function(l) {
+  l <- level_order[level_order %in% l]
+  if (length(l) == 0) "—" else if (length(l) == 1) l else paste0(l[1], "–", l[length(l)])
+})
+level_full <- map_chr(level_tokens, function(l) {
+  l <- level_order[level_order %in% l]
+  if (length(l) < 2) return(paste(l, collapse = "; "))
+  # a range such as Awareness–Expert also matches the level in between
+  paste(level_order[match(l[1], level_order):match(l[length(l)], level_order)], collapse = "; ")
+})
+
+# Default order: by first skill number, then resource name
+first_skill <- map_int(skill_ids, \(ids) min(as.integer(ids)))
+
+tr_tbl <- tibble(
+  Resource          = resource_html,
+  Provider          = htmlEscape(res$provider),
+  Skills            = skills_display,
+  `Format and cost` = htmlEscape(res$format_cost),
+  Level             = level_display,
+  area_full         = areas_full,
+  skills_full       = skills_full,
+  level_full        = level_full,
+  sort_key          = first_skill,
+  name_key          = tolower(res$resource)
+) %>%
+  arrange(sort_key, name_key) %>%
+  select(-name_key)
+
+col_names <- names(tr_tbl)
+idx <- function(name) which(col_names == name) - 1L
+
+# ---- Filter controls (same pattern and styling as the case-studies page) ----
+make_select <- function(id, label, values) {
+  tags$div(
+    class = "dt-filter",
+    tags$label(`for` = id, label),
+    tags$select(
+      id = id, class = "dt-filter-select",
+      tags$option(value = "", "All"),
+      lapply(values, \(v) tags$option(value = v, v))
+    )
+  )
+}
+
+controls <- tags$div(
+  class = "dt-filters",
+  make_select("f_area",  "Skill area", area_levels),
+  make_select("f_skill", "Skill",      unname(skill_label[sort(unique(as.integer(unlist(skill_ids))))])),
+  make_select("f_level", "Level",      level_order)
+)
+
+callback <- JS(paste0("
+  var IDX_AREA  = ", idx("area_full"), ";
+  var IDX_SKILL = ", idx("skills_full"), ";
+  var IDX_LEVEL = ", idx("level_full"), ";
+
+  function escapeRegex(text) {
+    return text.replace(/[-\\/^$*+?.()|[\\]{}]/g, '\\\\$&');
+  }
+
+  function applyTokenSearch(colIdx, val) {
+    if (!val) {
+      table.column(colIdx).search('');
+    } else {
+      var re = '(^|;\\\\s*)' + escapeRegex(val) + '(;|$)';
+      table.column(colIdx).search(re, true, false);
+    }
+  }
+
+  $('#f_area').off('change').on('change', function() {
+    applyTokenSearch(IDX_AREA, $(this).val());  table.draw();
+  });
+  $('#f_skill').off('change').on('change', function() {
+    applyTokenSearch(IDX_SKILL, $(this).val()); table.draw();
+  });
+  $('#f_level').off('change').on('change', function() {
+    applyTokenSearch(IDX_LEVEL, $(this).val()); table.draw();
+  });
+"))
+
+dt <- datatable(
+  tr_tbl,
+  class = "display training-table",
+  rownames = FALSE,
+  escape = FALSE,
+  selection = "none",
+  filter = "none",
+  callback = callback,
+  width = "100%",
+  extensions = c("FixedHeader"),
+  options = list(
+    dom = "lftip",
+    pageLength = 50,
+    autoWidth = FALSE,
+    ordering = TRUE,
+    order = list(list(idx("sort_key"), "asc")),
+    fixedHeader = list(header = TRUE, headerOffset = 60),
+    language = list(search = "Search:", zeroRecords = "No resources match these filters."),
+    columnDefs = list(
+      list(targets = c(idx("area_full"), idx("skills_full"), idx("level_full")),
+           visible = FALSE, searchable = TRUE),
+      list(targets = idx("sort_key"), visible = FALSE, searchable = FALSE),
+      list(targets = idx("Skills"), orderData = idx("sort_key"))
+    )
+  )
+)
+
+tagList(controls, dt)
+```
+
+To suggest a resource or report a broken link, please contact the DASH Team secretariat at [stat.unescap@un.org](mailto:stat.unescap@un.org).

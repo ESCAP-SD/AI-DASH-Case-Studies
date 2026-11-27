@@ -1,0 +1,41 @@
+resource,url,provider,skills,format_cost,level,more_links,checked
+Asia-Pacific Stats Café recordings,about.html#stats-cafes,ESCAP DASH Team on AI for Official Statistics,1; 3; 7; 13; 15,"Webinar recordings and slides from NSOs in the region, free",Awareness; Working,,2026-11
+Elements of AI,https://www.elementsofai.com/,University of Helsinki and MinnaLearn,1,"Self-paced online course, free, many languages",Awareness,,2026-11
+Introduction to Big Data,https://www.unsdglearn.org/courses/introduction-to-big-data/,UNSD and UN Committee of Experts on Big Data and Data Science (UN SDG:Learn),1,"Self-paced, about 2 hours, free, certificate",Awareness,,2026-11
+Generative AI for Everyone,https://www.deeplearning.ai/courses/generative-ai-for-everyone,DeepLearning.AI,1; 2,"Self-paced, about 5 hours of video; certificate requires paid membership",Awareness,,2026-11
+Generative AI for Official Statistics (HLG-MOS report),https://unece.org/statistics/documents/2025/09/reports/generative-ai-official-statistics-hlg-mos-report,UNECE HLG-MOS,1; 2,"Report (2025), free",Awareness; Working,,2026-11
+"Anthropic Academy: AI Fluency, Claude API and Model Context Protocol courses",https://anthropic.skilljar.com/,Anthropic,2; 8; 13,"Self-paced online courses, free; certificate on some courses",Working,AI Fluency: Framework & Foundations|https://anthropic.skilljar.com/ai-fluency-framework-foundations,2026-11
+Ethics of AI,https://ethics-of-ai.mooc.fi/,University of Helsinki,3,"Self-paced online course, free",Working,,2026-11
+AI and Digital Transformation in Government,https://www.unesco.org/en/articles/equipping-civil-servants-ai-era,UNESCO and Saïd Business School (University of Oxford),1; 3; 16; 17,"Online, about 12 hours, free, certificate; English and Spanish, more languages planned",Working,,2026-11
+European Statistical Training Programme (ESTP),https://cros.ec.europa.eu/dashboard/estp-dashboard,Eurostat,1; 5; 7; 12; 13; 14; 21,"Instructor-led courses on AI, generative AI, Python, data and metadata standards, disclosure control and dissemination; mainly for European Statistical System staff, with others admitted case by case; free, but participants pay their own travel; some webinars are recorded and published",Working,,2026-11
+UN Regional Hub on Big Data and Data Science for Asia and the Pacific,https://hub.bps.go.id/,"BPS-Statistics Indonesia, with the UN Committee of Experts on Big Data and Data Science",4; 7; 22,"Workshops, training courses and joint projects for NSOs in the region",Working,,2026-11
+"Kaggle Learn: Python, Pandas, Intro to Machine Learning",https://www.kaggle.com/learn,Kaggle,5; 6,"Short interactive courses, free",Awareness; Working,,2026-11
+R for Data Science (2nd edition),https://r4ds.hadley.nz/,"Wickham, Çetinkaya-Rundel and Grolemund",5,"Open online book, free",Working,,2026-11
+Principles of Machine Learning for Official Statistics and SDGs,https://siap-elearning.org/course/view.php?id=170,SIAP (ESCAP),6,"Self-paced, free; also run as a facilitated course",Awareness; Working,,2026-11
+Machine Learning Crash Course,https://developers.google.com/machine-learning/crash-course,Google,6,"Self-paced, free",Working,,2026-11
+Machine Learning for Official Statistics,https://digitallibrary.un.org/record/3971501,UNECE HLG-MOS and ONS–UNECE Machine Learning Group,6; 7; 10,"Publication (2021) drawing on pilot studies in coding and classification, editing and imputation, and imagery; includes the Quality Framework for Statistical Algorithms",Working,,2026-11
+AI and Machine Learning for Official Statistics (AIML4OS),https://aiml4os.github.io/,"ESSnet project, 2024–2028",7,"Guidelines, use cases and training material, free; some events for ESS staff only",Working; Expert,,2026-11
+Applied Remote Sensing Training (ARSET),https://www.earthdata.nasa.gov/data/projects/arset,NASA,7,"Live online and self-paced trainings, free",Working,Training catalogue|https://www.earthdata.nasa.gov/data/projects/arset/learn,2026-11
+LLM Course,https://huggingface.co/learn/llm-course/en/chapter1/1,Hugging Face,8,"Self-paced, free; covers open-source libraries and fine-tuning",Working; Expert,,2026-11
+"Short courses on RAG, agents and MCP",https://www.deeplearning.ai/courses?types=short_course,DeepLearning.AI,8,"Hands-on courses of 1–2 hours; check the provider for cost",Working,,2026-11
+Principles of Reproducible Analytical Pipelines,https://siap-elearning.org/course/view.php?id=249,SIAP (ESCAP),9,"Self-paced, free; some R experience needed",Awareness; Working,,2026-11
+Building Reproducible Analytical Pipelines,https://rap4mads.eu/,Bruno Rodrigues,9,"Open online book, free",Working; Expert,,2026-11
+Version Control with Git,https://swcarpentry.github.io/git-novice/,Software Carpentry,9,"Open lesson, free",Working,,2026-11
+A quality framework for statistical algorithms,https://doi.org/10.3233/SJI-210875,"Yung et al., Statistical Journal of the IAOS (2022)",10,Journal article,Working; Expert,,2026-11
+Principles of Data Visualization for Official Statistics and SDG Indicators,https://siap-elearning.org/course/view.php?id=248,SIAP (ESCAP),11,"Self-paced, free",Working,,2026-11
+"Making Data Meaningful, parts 1–4",https://unece.org/statistics/making-data-meaningful,UNECE,11; 21,"Guides, free; part 3 covers communicating with the media",Working,,2026-11
+Data Engineering Zoomcamp,https://github.com/DataTalksClub/data-engineering-zoomcamp,DataTalks.Club,12,"Free; annual live cohort or self-paced",Working; Expert,,2026-11
+SDMX Foundation Course,https://elearn.adb.org/course/view.php?id=486,"ADB, with ESCAP, SIAP and UNSD",13,"Self-paced e-learning, free, open to all",Awareness; Working,,2026-11
+SDMX and data modelling courses,https://academy.siscc.org/collections/sdmx-data-modeling-courses/,.Stat Academy (SIS-CC),13,Self-paced online courses,Awareness; Working,,2026-11
+SDMX for the Sustainable Development Goals,https://www.unsdglearn.org/courses/sdmx-for-the-sustainable-development-goals/,UNSD (UN SDG:Learn),13,"Self-paced, 1–2 hours, free, certificate",Working,,2026-11
+SDMX learning resources,https://sdmx.org/learning,SDMX sponsors,13,Curated list of SDMX training from sponsors and the wider SDMX community,Working; Expert,,2026-11
+Statistical Disclosure Control: A Practice Guide (sdcMicro),https://sdcpractice.readthedocs.io/en/latest/,World Bank and IHSN,14,"Open guide with R code, free",Working; Expert,,2026-11
+UN Guide on Privacy-Enhancing Technologies for Official Statistics,https://unstats.un.org/bigdata/task-teams/privacy/guide/,UN Committee of Experts on Big Data and Data Science (Task Team on PETs),14,"Guide (2023) and case-study repository, free",Working,Case studies|https://unstats.un.org/bigdata/task-teams/privacy/case-studies/,2026-11
+MLOps Zoomcamp,https://github.com/DataTalksClub/mlops-zoomcamp,DataTalks.Club,15,"Self-paced, free",Working; Expert,,2026-11
+Towards AI-Ready National Statistical Offices,https://www.paris21.org/knowledge-base/towards-ai-ready-national-statistical-offices-framework-strengthening-nso-capacity,PARIS21,16; 17,"Framework (2025), free",Working,,2026-11
+The AI Readiness Self-Assessment: A Practical Guide for NSOs,https://www.paris21.org/knowledge-base/ai-readiness-self-assessment-practical-guide-nsos,PARIS21,17,"Guide with Excel scoring tool, free; English, French and Spanish",Working; Expert,,2026-11
+PARIS21 Academy,https://academy.paris21.org/,PARIS21,17; 21; 22,"Online courses on data planning, communication, financing and trust, free",Working,,2026-11
+The Scrum Guide,https://scrumguides.org/,Schwaber and Sutherland,18,"Short guide, free, over 30 languages",Awareness; Working,,2026-11
+Agile delivery (Service Manual),https://www.gov.uk/service-manual/agile-delivery,UK Government Digital Service,18,"Online guidance for public-sector teams, free",Working,,2026-11
+AI Risk Management Framework Playbook,https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook,US National Institute of Standards and Technology (NIST),19,"Framework with suggested actions, free",Working; Expert,,2026-11
+AI Procurement in a Box,https://www.weforum.org/publications/ai-procurement-in-a-box/ai-government-procurement-guidelines/,World Economic Forum,20,"Guidelines and workbook, free",Working,,2026-11

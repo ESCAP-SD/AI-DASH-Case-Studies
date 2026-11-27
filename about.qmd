@@ -38,7 +38,11 @@ We invite National Statistical Offices and other producers of official statistic
 - [Submit a case study (MS Forms)](submit.qmd)
 - [Download the case study template (PDF)](assets/ai-dash-case-study-template.pdf)
 
-## Stats Cafés and recordings
+## Training resources
+
+A list of free and low-cost training, mapped to the AI skills set out in the DASH Team Playbook, is on the [Training resources](training.qmd) page.
+
+## Stats Cafés and recordings {#stats-cafes}
 
 The DASH Team also supports peer exchange through the **Asia-Pacific Stats Café series**. Recordings and materials are available on the event pages:
 
