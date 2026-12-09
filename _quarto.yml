@@ -14,10 +14,15 @@ website:
     right:
       - text: "Home"
         href: index.qmd
+      - text: "Playbook"
+        href: https://hdl.handle.net/20.500.12870/11071
+        target: _blank
       - text: "Case studies"
         href: case-studies.qmd
       - text: "Training"
         href: training.qmd
+      - text: "Stats Cafés"
+        href: about.qmd#stats-cafes
       - text: "About"
         href: about.qmd
 

@@ -4,7 +4,7 @@ page-layout: full
 toc: false
 ---
 
-This page lists free and low-cost training for staff of National Statistical Offices (NSOs) who are working with, or planning to work with, AI. It accompanies the DASH Team Playbook, which maps 22 skills related to AI implementation and use to four job profiles (statistician, data scientist, data/IT engineer and manager) and suggests the level of expertise each needs. Resources are tagged with the skills they support, so you can filter by skill area, skill or level.
+This page lists free and low-cost training for staff of National Statistical Offices (NSOs) who are working with, or planning to work with, AI. It accompanies the [DASH Team Playbook](https://hdl.handle.net/20.500.12870/11071), which maps 22 skills related to AI implementation and use to four job profiles (statistician, data scientist, data/IT engineer and manager) and suggests the level of expertise each needs. Resources are tagged with the skills they support, so you can filter by skill area, skill or level.
 
 **Where to start in the region:** the [SIAP e-learning platform](https://siap-elearning.org/) offers self-paced courses on machine learning, reproducible analytical pipelines and data visualisation for official statistics; the [UN Regional Hub on Big Data and Data Science for Asia and the Pacific](https://hub.bps.go.id/) runs workshops and joint projects for NSOs; and recordings of the DASH Team's [Stats Café sessions](about.qmd#stats-cafes) cover NSO experience of AI in the region.
 
