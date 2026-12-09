@@ -25,21 +25,45 @@ library(janitor)
 # Source files (OneDrive-synced SharePoint locations)
 # ---------------------------------------------------------------------------
 
-# Finds the OneDrive folder of whoever is running the script.
-ONEDRIVE_ROOT <- normalizePath(
-  Sys.getenv(
-    "OneDriveCommercial",
-    unset = file.path("C:/Users", Sys.getenv("USERNAME"), "OneDrive - United Nations")
-  ),
-  winslash = "/",
-  mustWork = FALSE
-)
+# Finds the OneDrive folder of whoever is running the script, on Windows or macOS.
+# To point the script somewhere else, set DASH_ONEDRIVE_ROOT in .Renviron.
+find_onedrive_root <- function(probe_file) {
+  candidates <- c(
+    Sys.getenv("DASH_ONEDRIVE_ROOT"),
+    Sys.getenv("OneDriveCommercial"),
+    # Windows default
+    file.path("C:/Users", Sys.getenv("USERNAME"), "OneDrive - United Nations"),
+    # macOS: current OneDrive app, then the older standalone location
+    Sys.glob(path.expand("~/Library/CloudStorage/OneDrive-UnitedNations*")),
+    Sys.glob(path.expand("~/Library/CloudStorage/OneDrive-*")),
+    path.expand("~/OneDrive - United Nations")
+  )
+  candidates <- unique(candidates[nzchar(candidates)])
+  candidates <- candidates[!grepl("SharedLibraries", candidates)]
+
+  # Use the first folder that actually contains the original form's file.
+  for (root in candidates) {
+    if (file.exists(file.path(root, probe_file))) {
+      return(normalizePath(root, winslash = "/"))
+    }
+  }
+
+  stop(
+    "Could not find the OneDrive folder holding the case study responses. Looked in:\n  ",
+    paste(candidates, collapse = "\n  "),
+    "\nCheck that OneDrive is signed in with your UN account and has finished syncing,",
+    " or set DASH_ONEDRIVE_ROOT in .Renviron to the right folder."
+  )
+}
 
 ORIGINAL_FORM_FILE <- "SD Documents/Governance/ESCAP Committee (CST)/DASH Teams/AI for Official Statistics/Template development/Template responses/AI for Official Statistics_ Case Study Submission(1-10).xlsx"
 
 # The current form's responses workbook. Do not move or rename it, or Forms will
 # stop syncing to it.
 CURRENT_FORM_FILE <- "Documents - ESCAP-SD NEW/AI for Official Statistics_ Case Study Submission.xlsx"
+
+ONEDRIVE_ROOT <- find_onedrive_root(ORIGINAL_FORM_FILE)
+message("OneDrive folder: ", ONEDRIVE_ROOT)
 
 source_files <- c(original = file.path(ONEDRIVE_ROOT, ORIGINAL_FORM_FILE))
 
@@ -75,22 +99,32 @@ timestamp <- format(Sys.time(), "%Y%m%d_%H%M%S")
 
 # Stops with a clear message if a copy fails. file.copy() can otherwise leave an
 # empty file behind, for example when the source is open in Excel or is still
-# downloading from OneDrive.
+# downloading from OneDrive. On a Mac, OneDrive keeps cloud-only files as
+# placeholders, and file.copy() can produce an empty copy of one, so the second
+# method reads the file's contents directly, which makes OneDrive download it.
 copy_checked <- function(from, to) {
+  copy_ok <- function() isTRUE(file.size(to) > 0) && isTRUE(file.size(to) == file.size(from))
+  last_error <- NULL
+
   for (attempt in 1:3) {
     copied <- suppressWarnings(file.copy(from, to, overwrite = TRUE))
-    
-    if (isTRUE(copied) && isTRUE(file.size(to) > 0) && isTRUE(file.size(to) == file.size(from))) {
-      return(invisible(TRUE))
-    }
-    
+    if (isTRUE(copied) && copy_ok()) return(invisible(TRUE))
+
+    last_error <- tryCatch({
+      writeBin(readBin(from, what = "raw", n = file.size(from)), to)
+      NULL
+    }, error = function(e) conditionMessage(e))
+    if (copy_ok()) return(invisible(TRUE))
+
     Sys.sleep(3)
   }
-  
+
   stop(
     "Could not make a complete copy of:\n  ", from,
     "\nSource size: ", file.size(from), " bytes. Copy size: ", file.size(to), " bytes.",
-    "\nClose the file if it is open in desktop Excel, set it to 'Always keep on this device' in File Explorer, and run again."
+    if (!is.null(last_error)) paste0("\nRead error: ", last_error),
+    "\nClose the file if it is open in desktop Excel, set it to 'Always keep on this device'",
+    " in File Explorer (Windows) or Finder (Mac), and run again."
   )
 }
 
