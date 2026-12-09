@@ -14,7 +14,7 @@ The team’s mandate includes:
 
 - documenting regional experiences of AI use in official statistics (approaches, challenges, and lessons learned);
 - organising **Stats Cafés** and other peer-learning events; and
-- developing practical guidance products, including a regional **Playbook** or **Stats Brief**.
+- developing practical guidance products, including the regional **[Playbook](https://hdl.handle.net/20.500.12870/11071)**.
 
 You can read more in the team’s Terms of Reference:  
 - [DASH Team Terms of Reference (PDF)](assets/ai-dash-tor.pdf)
@@ -38,9 +38,13 @@ We invite National Statistical Offices and other producers of official statistic
 - [Submit a case study (MS Forms)](submit.qmd)
 - [Download the case study template (PDF)](assets/ai-dash-case-study-template.pdf)
 
+## Playbook
+
+The [Playbook on the Adoption of AI for Official Statistics in Asia and the Pacific](https://hdl.handle.net/20.500.12870/11071) was published by ESCAP in December 2026. It was drafted by DASH Team members and draws on a questionnaire of NSOs in the region, covering capabilities for AI adoption, encouraging innovation, governance and responsible use, partnerships, and skills and training.
+
 ## Training resources
 
-A list of free and low-cost training, mapped to the AI skills set out in the DASH Team Playbook, is on the [Training resources](training.qmd) page.
+A list of free and low-cost training, mapped to the AI skills set out in the [DASH Team Playbook](https://hdl.handle.net/20.500.12870/11071), is on the [Training resources](training.qmd) page.
 
 ## Stats Cafés and recordings {#stats-cafes}
 

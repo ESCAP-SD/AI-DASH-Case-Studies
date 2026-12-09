@@ -18,18 +18,35 @@ format:
 
 :::
 
-# AI for Official Statistics: Case Study Repository
+# AI for Official Statistics in Asia and the Pacific
 
-This repository is being developed by the **DASH Team on Artificial Intelligence for Official Statistics**, established by ESCAP to document and share regional experiences of AI use in official statistics across Asia and the Pacific.
+This site brings together the work of the **DASH Team on Artificial Intelligence for Official Statistics**, established by ESCAP to support National Statistical Offices (NSOs) in Asia and the Pacific as they explore and adopt AI. It is a single place for the team's guidance, regional case studies, training resources and Stats Café recordings.
 
-Its purpose is to support **learning, peer exchange, and collaboration** by bringing together practical examples of AI initiatives in National Statistical Offices (NSOs) — including pilot projects, research activities, operational applications, and exploratory work carried out within an NSO or with partner institutions.
+## Playbook
 
-To learn more about the DASH Team’s work, please see the **[About](about.qmd)** page.
+The [Playbook on the Adoption of AI for Official Statistics in Asia and the Pacific](https://hdl.handle.net/20.500.12870/11071){target="_blank"} (December 2026) sets out emerging good practice for NSO leaders and practitioners on capabilities, encouraging innovation, governance and responsible use, partnerships, and skills and training.
 
-[Browse case studies](case-studies.qmd){.btn .btn-primary}  
+[Read the Playbook](https://hdl.handle.net/20.500.12870/11071){.btn .btn-primary target="_blank"}
+
+## Case studies
+
+A regional repository of AI initiatives in NSOs, including pilot projects, research activities, operational applications and exploratory work carried out within an NSO or with partner institutions. Case studies are published only where permission is provided.
+
+[Browse case studies](case-studies.qmd){.btn .btn-primary}
 [Submit a case study](submit.qmd){.btn .btn-outline-primary}
 
-Case studies are published only where permission is provided.
+[Download a copy of the case study template (PDF)](assets/ai-dash-case-study-template.pdf)
 
-**Template:**  
-- [Download a copy of the case study template (PDF)](assets/ai-dash-case-study-template.pdf)
+## Training resources
+
+Free and low-cost training for NSO staff, mapped to the AI skills and job profiles set out in the Playbook and filterable by skill area, skill and level.
+
+[Find training](training.qmd){.btn .btn-outline-primary}
+
+## Stats Café recordings
+
+Recordings and materials from the Asia-Pacific Stats Café series, where NSOs and partners share their experience of using AI in official statistics.
+
+[Watch past sessions](about.qmd#stats-cafes){.btn .btn-outline-primary}
+
+To learn more about the DASH Team, please see the **[About](about.qmd)** page.
